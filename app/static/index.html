@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRT-Diagnostic Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>IRT-Diagnostic Engine</h1>
+            <p>Determine your proficiency via AI-driven Item Response Theory.</p>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="glass-card active">
+            <h2>Welcome</h2>
+            <p>You will be given up to 10 adaptive questions to test your proficiency. You can end the test early at any
+                time to receive your AI study plan.</p>
+            <p>Enter your student ID or a nickname to begin.</p>
+            <input type="text" id="student-id" placeholder="e.g. Student001" autocomplete="off">
+            <button id="btn-start" class="btn primary">Start Assessment</button>
+        </div>
+
+        <!-- Question Screen -->
+        <div id="question-screen" class="glass-card hidden">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div class="question-header">
+                <div>
+                    <span id="topic-badge" class="badge">Algebra</span>
+                    <span id="difficulty-badge" class="badge outline">Difficulty: 0.5</span>
+                </div>
+                <span id="question-counter" style="font-size: 0.9rem; font-weight: 500; color: #94a3b8;">Question 1 of
+                    10</span>
+            </div>
+            <h2 id="question-text">Loading question...</h2>
+
+            <div id="options-container" class="options-grid">
+                <!-- Options dynamically inserted here -->
+            </div>
+
+            <div style="margin-top: 25px; text-align: right;">
+                <button id="btn-early-finish" class="btn secondary"
+                    style="width: auto; padding: 10px 20px; font-size: 0.9rem;">End Test & Get Study Plan -></button>
+            </div>
+        </div>
+
+        <!-- Feedback Screen -->
+        <div id="feedback-screen" class="glass-card hidden text-center">
+            <div id="feedback-icon" class="status-icon">✓</div>
+            <h2 id="feedback-title">Correct!</h2>
+            <p id="feedback-msg">Your ability score increased.</p>
+            <div class="stat-box">
+                <span>New Ability Estimate</span>
+                <h3 id="ability-score">0.55 / 1.00</h3>
+            </div>
+            <button id="btn-next" class="btn primary">Continue Test</button>
+            <button id="btn-finish" class="btn secondary">Finish Test & Get Study Plan</button>
+        </div>
+
+        <!-- Final Plan Screen -->
+        <div id="plan-screen" class="glass-card hidden">
+            <h2>Your AI Study Plan</h2>
+            <p id="final-score">Final Ability: <b>0.62</b></p>
+            <div id="plan-content" class="plan-content">
+                Loading AI Insights with GPT-3.5-Turbo...
+            </div>
+            <button onclick="location.reload()" class="btn primary mt-4">Retake Assessment</button>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
