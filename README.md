@@ -1,6 +1,6 @@
 # IRT-Diagnostic Engine
 
-A lightning-fast, AI-driven adaptive testing engine using Item Response Theory (IRT) and FastAPI to deliver personalized student assessments and study plans.
+This is a 1-Dimension Adaptive Testing Prototype built for a professional-grade intern assignment. It dynamically selects questions based on a student's previous answers to determine their proficiency level, and then generates a personalized study plan using an LLM.
 
 ## Tech Stack
 * **Language:** Python 3 (FastAPI)
@@ -71,3 +71,19 @@ The system uses a simplified 1-Parameter Logistic (1PL) Item Response Theory (IR
 * **Algorithm Implementation:** The AI helped me translate the mathematical concepts of Item Response Theory (Rasch model) into a functional Python service, ensuring the numbers stayed adequately bound between 0 and 1.
 * **LLM Integration:** I utilized the `openai` Python SDK to construct a prompt that dynamically injects the `performance_data` (specifically `topics_missed`) to generate a highly personalized, actionable 3-step study plan.
 * **Challenges:** One challenge was setting up a local MongoDB instance seamlessly for the grader to run. The AI suggested using `mongomock-motor` to create an in-memory mock database that conforms to the AsyncIOMotorClient API, allowing the app to run immediately without requiring you to install Docker or MongoDB locally.
+
+## Deploying to Vercel
+
+1. **Push your code to GitHub** (as you've already done).
+2. **Connect to Vercel**:
+   - Go to [vercel.com](https://vercel.com) and import your repository.
+3. **Configure Environment Variables**:
+   - In the Vercel dashboard, go to Settings -> Environment Variables.
+   - Add `OPENAI_API_KEY`.
+   - Add `USE_MOCK_DB` and set it to `false` if you want persistence (recommended).
+   - If using a real database, add `MONGO_URI` (e.g., from MongoDB Atlas).
+4. **Deploy**:
+   - Vercel will automatically detect the `vercel.json` and deploy the FastAPI app.
+
+> **Note on Persistence**:
+> When `USE_MOCK_DB` is `true`, the database is in-memory and will reset every time the Vercel serverless function cold starts. For a production-ready deployment, always use a real MongoDB instance (like MongoDB Atlas) and set `USE_MOCK_DB=false`.
